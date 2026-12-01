@@ -41,10 +41,10 @@ export default function GymOwnerBanner() {
 
             {/* Right Button */}
             <Link
-              href="/list-your-gym"
+              href="/provider/login"
               className="bg-[#00b4d8] hover:bg-[#0096b4] active:scale-[0.98] text-white font-extrabold px-7 py-3.5 rounded-full text-sm tracking-wide flex items-center gap-2 shadow-xl shadow-[#00b4d8]/30 transition-all duration-200 whitespace-nowrap group"
             >
-              <span>List Your Gym</span>
+              <span>Provider Login</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
 

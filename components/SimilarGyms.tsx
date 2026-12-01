@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Star, Footprints, ArrowRight } from "lucide-react";
+import { Footprints, ArrowRight } from "lucide-react";
 import { getNearbyGyms, getGyms } from "@/app/api/client/gymApi";
 
 interface GymItem {
@@ -11,8 +11,6 @@ interface GymItem {
   slug?: string;
   name: string;
   location: string;
-  rating: number;
-  reviewsCount: number;
   distance: string;
   price: number;
   image: string;
@@ -89,8 +87,6 @@ export default function SimilarGyms({
               slug: item.slug || item._id || item.id || String(idx + 1),
               name: item.gymName || item.name || "Gym",
               location: item.address || item.city || "Near You",
-              rating: item.rating || 4.7,
-              reviewsCount: item.reviewsCount || 85 + idx * 12,
               distance: item.distance ? `${item.distance} away` : `${(1.5 + idx * 0.6).toFixed(1)} km away`,
               price: item.dayPassPrice || item.price || 150,
               image:
@@ -188,14 +184,6 @@ export default function SimilarGyms({
                     </div>
 
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                      <span className="flex items-center gap-1 text-slate-900 font-bold">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        {gym.rating}
-                        <span className="text-slate-500 font-normal">
-                          ({gym.reviewsCount})
-                        </span>
-                      </span>
-                      <span className="text-slate-300">•</span>
                       <span className="flex items-center gap-1 text-slate-500">
                         <Footprints className="w-3.5 h-3.5 text-slate-400" />
                         {gym.distance}

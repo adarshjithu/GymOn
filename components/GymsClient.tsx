@@ -13,7 +13,6 @@ import {
   ChevronDown,
   RotateCcw,
   Info,
-  Star,
   Footprints,
   Heart,
   ArrowRight,
@@ -37,8 +36,6 @@ interface GymListing {
   location: string;
   area: string;
   distance: string;
-  rating: number;
-  reviewsCount: number;
   price: number;
   image: string;
   isVerified: boolean;
@@ -119,8 +116,6 @@ function GymsContent() {
             area: item.city || item.address || "Location",
             location: item.address || item.city || "Location",
             distance: item.distance || `${(1.2 + idx * 0.5).toFixed(1)} km`,
-            rating: item.rating || 4.7,
-            reviewsCount: item.reviewsCount || 100 + idx * 15,
             price: item.dayPassPrice || item.price || 150,
             image:
               item.photos && item.photos.length > 0
@@ -174,8 +169,6 @@ function GymsContent() {
                 area: item.city || item.address || "Location",
                 location: item.address || item.city || "Location",
                 distance: item.distance || `${(1.2 + idx * 0.5).toFixed(1)} km`,
-                rating: item.rating || 4.7,
-                reviewsCount: item.reviewsCount || 100 + idx * 15,
                 price: item.dayPassPrice || item.price || 150,
                 image:
                   item.photos && item.photos.length > 0
@@ -379,7 +372,6 @@ function GymsContent() {
               >
                 <option value="Nearest">Nearest</option>
                 <option value="PriceLowToHigh">Price: Low to High</option>
-                <option value="Rating">Top Rated</option>
               </select>
             </div>
             <span className="text-slate-300">|</span>
@@ -492,11 +484,6 @@ function GymsContent() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-                        <div className="flex items-center gap-1 text-amber-500 font-bold">
-                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          <span>{gym.rating} ({gym.reviewsCount})</span>
-                        </div>
-                        <span>•</span>
                         <span className="flex items-center gap-1 text-slate-600">
                           <MapPin className="w-3 h-3 text-slate-400" />
                           {gym.area}

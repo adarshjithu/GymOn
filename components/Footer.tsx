@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Smartphone, Apple } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -24,9 +23,7 @@ export default function Footer() {
             </Link>
 
 
-            <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
-              India&apos;s platform for day-pass gyms. Find, request and work out – anytime, anywhere.
-            </p>
+           
 
             {/* Social Icons (Custom Clean SVGs) */}
             <div className="flex items-center space-x-3 pt-2">
@@ -91,6 +88,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-[#00b4d8] transition-colors">
+                  Fitness Blog
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-[#00b4d8] transition-colors">
                   About Us
                 </Link>
@@ -113,99 +115,33 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-base">For Gyms</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/list-your-gym" className="text-[#00b4d8] hover:underline font-medium">
-                  List Your Gym
-                </Link>
-              </li>
-              <li>
-                <Link href="/provider/login" className="hover:text-[#00b4d8] transition-colors">
+                <Link href="/provider/login" className="text-[#00b4d8] hover:underline font-medium">
                   Provider Login
                 </Link>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#00b4d8] transition-colors">
-                  Resources
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#00b4d8] transition-colors">
-                  Partner Support
-                </a>
               </li>
             </ul>
           </div>
 
-          {/* Legal & App Download */}
+          {/* Legal */}
           <div className="space-y-4">
             <h3 className="text-white font-semibold text-base">Legal</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#" className="hover:text-[#00b4d8] transition-colors">
+                <Link href="/privacy-policy" className="hover:text-[#00b4d8] transition-colors">
                   Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#00b4d8] transition-colors">
-                  Terms &amp; Conditions
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#00b4d8] transition-colors">
-                  Refund Policy
-                </a>
+                </Link>
               </li>
             </ul>
-
-            <div className="pt-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <h4 className="text-white font-semibold text-sm">Download App</h4>
-                <span className="bg-[#00b4d8]/15 text-[#00b4d8] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
-                  Coming Soon
-                </span>
-              </div>
-
-              {/* Store buttons */}
-              <div className="space-y-2">
-                <a
-                  href="#"
-                  className="flex items-center gap-3 bg-[#0d1424] hover:bg-[#111a2e] border border-slate-800 px-4 py-2 rounded-xl transition-all group"
-                >
-                  <Smartphone className="w-5 h-5 text-slate-300 group-hover:text-[#00b4d8]" />
-                  <div>
-                    <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
-                      GET IT ON
-                    </div>
-                    <div className="text-xs font-bold text-white leading-tight">
-                      Google Play
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  href="#"
-                  className="flex items-center gap-3 bg-[#0d1424] hover:bg-[#111a2e] border border-slate-800 px-4 py-2 rounded-xl transition-all group"
-                >
-                  <Apple className="w-5 h-5 text-slate-300 group-hover:text-[#00b4d8]" />
-                  <div>
-                    <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
-                      DOWNLOAD ON THE
-                    </div>
-                    <div className="text-xs font-bold text-white leading-tight">
-                      App Store
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
           </div>
 
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 text-center text-xs text-slate-500 font-medium">
+        {/* <div className="pt-8 text-center text-xs text-slate-500 font-medium">
           &copy; 2024 GYM ON. All rights reserved.
-        </div>
+        </div> */}
       </div>
     </footer>
   );
 }
+

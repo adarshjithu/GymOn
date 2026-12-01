@@ -3,12 +3,12 @@
 import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import {
-  Star,
   Heart,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
   Dumbbell,
+  MapPin,
 } from "lucide-react";
 import { getFeaturedGyms, getGyms } from "@/app/api/client/gymApi";
 
@@ -17,8 +17,6 @@ export interface GymItem {
   slug?: string;
   name: string;
   location: string;
-  rating: number;
-  reviewsCount: number;
   distance: string;
   price: number;
   image: string;
@@ -56,8 +54,6 @@ const mapRawGymToItem = (item: any, idx: number): GymItem => ({
   slug: item.slug || item._id?.toString() || item.id || String(idx + 1),
   name: item.gymName || item.name || "Gym",
   location: [item.address, item.city].filter(Boolean).join(", ") || item.city || item.address || "Near You",
-  rating: item.rating ?? 4.8,
-  reviewsCount: item.reviewsCount ?? (100 + idx * 24),
   distance: item.distance ? `${item.distance} away` : `${(1.2 + idx * 0.5).toFixed(1)} km away`,
   price: item.dayPassPrice ?? item.price ?? 150,
   image:
@@ -297,12 +293,7 @@ export default function FeaturedGyms({ initialGyms = [] }: FeaturedGymsProps) {
                             </Link>
 
                             <div className="flex items-center gap-1.5 mt-1 text-xs text-slate-500 font-medium">
-                              <div className="flex items-center gap-1 text-amber-500 font-bold">
-                                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                                <span>{gym.rating}</span>
-                              </div>
-                              <span>({gym.reviewsCount})</span>
-                              <span>•</span>
+                              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                               <span>{gym.distance}</span>
                             </div>
                           </div>

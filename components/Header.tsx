@@ -11,6 +11,7 @@ export default function Header() {
   const pathname = usePathname();
 
   const isActive = (path: string) => pathname === path;
+  const isProviderActive = pathname?.startsWith("/provider");
 
   return (
     <header className="bg-[#090d16] text-white sticky top-0 z-50 backdrop-blur-md">
@@ -53,19 +54,27 @@ export default function Header() {
           </Link>
 
           <Link
-            href="/list-your-gym"
-            className={`transition-colors ${isActive("/list-your-gym") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            List Your Gym
-          </Link>
-
-          <Link
             href="/about"
             className={`transition-colors ${isActive("/about") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
               }`}
           >
             About
+          </Link>
+
+          <Link
+            href="/contact"
+            className={`transition-colors ${isActive("/contact") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
+              }`}
+          >
+            Contact
+          </Link>
+
+          <Link
+            href="/blog"
+            className={`transition-colors ${isActive("/blog") || pathname?.startsWith("/blog/") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
+              }`}
+          >
+            Blog
           </Link>
 
           <Link
@@ -77,11 +86,11 @@ export default function Header() {
           </Link>
 
           <Link
-            href="/contact"
-            className={`transition-colors ${isActive("/contact") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
+            href="/provider/login"
+            className={`transition-colors ${isProviderActive ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
               }`}
           >
-            Contact
+            Provider Login
           </Link>
         </nav>
 
@@ -107,44 +116,51 @@ export default function Header() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-[#00b4d8] font-semibold py-2"
+            className={`block font-medium py-2 ${isActive("/") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
           >
             Home
           </Link>
           <Link
             href="/gyms"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
+            className={`block font-medium py-2 ${isActive("/gyms") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
           >
             Find Gyms
           </Link>
           <Link
-            href="/list-your-gym"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            List Your Gym
-          </Link>
-          <Link
             href="/about"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
+            className={`block font-medium py-2 ${isActive("/about") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
           >
             About
           </Link>
           <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block font-medium py-2 ${isActive("/contact") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
+          >
+            Contact
+          </Link>
+          <Link
+            href="/blog"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block font-medium py-2 ${isActive("/blog") || pathname?.startsWith("/blog/") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
+          >
+            Blog
+          </Link>
+          <Link
             href="/faq"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
+            className={`block font-medium py-2 ${isActive("/faq") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
           >
             FAQ
           </Link>
           <Link
-            href="/contact"
+            href="/provider/login"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
+            className={`block font-medium py-2 ${isProviderActive ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"}`}
           >
-            Contact
+            Provider Login
           </Link>
         </div>
       )}

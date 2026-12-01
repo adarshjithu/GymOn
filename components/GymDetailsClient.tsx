@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import {
   ArrowLeft,
-  Star,
   MapPin,
   ChevronLeft,
   ChevronRight,
@@ -23,6 +22,7 @@ import {
   Calendar,
   Dumbbell,
   Footprints,
+  Tag,
 } from "lucide-react";
 import { getNearbyGyms, getGyms, getGymBySlug } from "@/app/api/client/gymApi";
 
@@ -84,14 +84,14 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
 
   // Dynamic values extracted from current gym object
   const gymName = currentGym?.gymName || currentGym?.name || "Gym Details";
+  const gymType = (currentGym?.gymType || currentGym?.facilityType || "Unisex").trim();
   const address = currentGym?.address || "";
   const city = currentGym?.city || "";
   const fullLocation = [address, city].filter(Boolean).join(", ");
   const dayPassPrice = currentGym?.dayPassPrice ?? currentGym?.price ?? 0;
   const description = currentGym?.description || "No description provided for this gym.";
+  const gymRules = typeof currentGym?.gymRules === "string" ? currentGym.gymRules.trim() : "";
   const phoneNumber = currentGym?.phoneNumber || "";
-  const rating = currentGym?.rating ?? 4.8;
-  const reviewsCount = currentGym?.reviewsCount ?? 120;
   const isVerified = currentGym?.isApproved !== undefined ? currentGym?.isApproved : true;
   const isOpen = currentGym?.isActive !== undefined ? currentGym?.isActive : true;
 
@@ -289,28 +289,26 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
 
         {/* Gym Header Title & Metadata */}
         <div className="space-y-2 mb-6">
-          <div>
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               {gymName}
             </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm text-slate-600 font-medium">
-            <span className="flex items-center gap-1 text-slate-900 font-bold">
-              <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-              {rating}
-              <span className="text-slate-500 font-normal">({reviewsCount} Reviews)</span>
-            </span>
-            {fullLocation && (
-              <>
-                <span className="text-slate-300">|</span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-4 h-4 text-slate-400" />
-                  {fullLocation}
-                </span>
-              </>
+            {gymType && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e0f7fc] text-[#00899e] border border-[#00b4d8]/30 text-xs font-extrabold tracking-wide shadow-2xs">
+                <Tag className="w-3.5 h-3.5" />
+                <span>{gymType}</span>
+              </span>
             )}
           </div>
+
+          {fullLocation && (
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm text-slate-600 font-medium">
+              <span className="flex items-center gap-1">
+                <MapPin className="w-4 h-4 text-slate-400" />
+                {fullLocation}
+              </span>
+            </div>
+          )}
 
           <div className="flex items-center gap-2 text-sm pt-1">
             {isOpen ? (
@@ -579,6 +577,17 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
             </div>
           </div>
 
+          {gymRules && (
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm col-span-1 lg:col-span-2">
+              <h2 className="text-xl font-bold text-slate-900 mb-3">
+                Gym Rules
+              </h2>
+              <p className="text-slate-600 text-sm leading-relaxed font-normal whitespace-pre-line">
+                {gymRules}
+              </p>
+            </div>
+          )}
+
           {/* Location Block (Spans 2 columns on lg) */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm col-span-1 lg:col-span-2">
             <h2 className="text-xl font-bold text-slate-900 mb-4">Location</h2>
@@ -648,8 +657,6 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
                 const simLink = `/gyms/${encodeURIComponent(simSlug)}`;
                 const simName = simGym.gymName || simGym.name || "Gym";
                 const simImage = (simGym.photos && simGym.photos.length > 0) ? simGym.photos[0] : DEFAULT_GYM_IMAGES[0];
-                const simRating = simGym.rating ?? 4.5;
-                const simReviews = simGym.reviewsCount ?? 24;
                 const simDistance = simGym.distance || "Near you";
                 const simPrice = simGym.dayPassPrice ?? simGym.price ?? 150;
                 const simVerified = simGym.isApproved !== undefined ? simGym.isApproved : true;
@@ -681,14 +688,6 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
                         </div>
 
                         <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                          <span className="flex items-center gap-1 text-slate-900 font-bold">
-                            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                            {simRating}
-                            <span className="text-slate-500 font-normal">
-                              ({simReviews})
-                            </span>
-                          </span>
-                          <span className="text-slate-300">•</span>
                           <span className="flex items-center gap-1 text-slate-500">
                             <Footprints className="w-3.5 h-3.5 text-slate-400" />
                             {simDistance}
@@ -994,7 +993,18 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
                         }}
                         className="w-4 h-4 rounded text-[#009fb7] focus:ring-[#009fb7] border-slate-300 cursor-pointer"
                       />
-                      <span>I agree to the <span className="text-[#009fb7] font-bold underline">Privacy Policy</span></span>
+                      <span>
+                        I agree to the{" "}
+                        <Link
+                          href="/privacy-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-[#009fb7] font-bold underline"
+                        >
+                          Privacy Policy
+                        </Link>
+                      </span>
                     </label>
                     {errors.privacy && <p className="text-rose-500 text-xs font-semibold mt-1">{errors.privacy}</p>}
                   </div>

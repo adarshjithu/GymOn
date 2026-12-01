@@ -18,8 +18,6 @@ export default async function Home() {
         slug: item.slug || item._id?.toString() || item.id || String(idx + 1),
         name: item.gymName || item.name || "Gym",
         location: [item.address, item.city].filter(Boolean).join(", ") || item.city || item.address || "Near You",
-        rating: item.rating ?? 4.8,
-        reviewsCount: item.reviewsCount ?? (100 + idx * 24),
         distance: item.distance ? `${item.distance} away` : `${(1.2 + idx * 0.5).toFixed(1)} km away`,
         price: item.dayPassPrice ?? item.price ?? 150,
         image:
