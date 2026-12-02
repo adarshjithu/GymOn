@@ -25,6 +25,7 @@ import {
   Wifi,
   UserCheck,
   Music,
+  Tag,
 } from "lucide-react";
 
 import { getGyms, getNearbyGyms } from "@/app/api/client/gymApi";
@@ -33,6 +34,7 @@ interface GymListing {
   id: string;
   slug?: string;
   name: string;
+  gymType?: string;
   location: string;
   area: string;
   distance: string;
@@ -113,6 +115,7 @@ function GymsContent() {
             id: item._id || item.id || String(idx + 1),
             slug: item.slug || item._id || item.id || String(idx + 1),
             name: item.gymName || item.name || "Gym",
+            gymType: item.gymType || item.facilityType || "Unisex",
             area: item.city || item.address || "Location",
             location: item.address || item.city || "Location",
             distance: item.distance || `${(1.2 + idx * 0.5).toFixed(1)} km`,
@@ -166,6 +169,7 @@ function GymsContent() {
                 id: item._id || item.id || String(idx + 1),
                 slug: item.slug || item._id || item.id || String(idx + 1),
                 name: item.gymName || item.name || "Gym",
+                gymType: item.gymType || item.facilityType || "Unisex",
                 area: item.city || item.address || "Location",
                 location: item.address || item.city || "Location",
                 distance: item.distance || `${(1.2 + idx * 0.5).toFixed(1)} km`,
@@ -465,9 +469,10 @@ function GymsContent() {
                           {gym.name}
                         </Link>
                         <div className="flex items-center gap-2">
-                          {gym.facilities?.find((f) => f.toLowerCase().includes("ladies") || f.toLowerCase().includes("women")) && (
-                            <span className="bg-amber-300 text-slate-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow-xs border border-amber-400/80 whitespace-nowrap capitalize">
-                              ladies only
+                          {gym.gymType && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e0f7fc] text-[#00899e] border border-[#00b4d8]/30 text-[11px] font-extrabold whitespace-nowrap">
+                              <Tag className="w-3 h-3" />
+                              <span>{gym.gymType}</span>
                             </span>
                           )}
                           <button

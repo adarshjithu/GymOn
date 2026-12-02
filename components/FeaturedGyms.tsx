@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Dumbbell,
   MapPin,
+  Tag,
 } from "lucide-react";
 import { getFeaturedGyms, getGyms } from "@/app/api/client/gymApi";
 
@@ -16,6 +17,7 @@ export interface GymItem {
   id: string;
   slug?: string;
   name: string;
+  gymType?: string;
   location: string;
   distance: string;
   price: number;
@@ -53,6 +55,7 @@ const mapRawGymToItem = (item: any, idx: number): GymItem => ({
   id: item._id?.toString() || item.id || String(idx + 1),
   slug: item.slug || item._id?.toString() || item.id || String(idx + 1),
   name: item.gymName || item.name || "Gym",
+  gymType: item.gymType || item.facilityType || "Unisex",
   location: [item.address, item.city].filter(Boolean).join(", ") || item.city || item.address || "Near You",
   distance: item.distance ? `${item.distance} away` : `${(1.2 + idx * 0.5).toFixed(1)} km away`,
   price: item.dayPassPrice ?? item.price ?? 150,
@@ -282,15 +285,23 @@ export default function FeaturedGyms({ initialGyms = [] }: FeaturedGymsProps) {
                     {/* Card Body */}
                     <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                       <div>
-                        {/* Title & Facilities row */}
+                        {/* Title & Gym Type row */}
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <Link
-                              href={gymLink}
-                              className="text-lg font-black text-slate-900 group-hover:text-[#00b4d8] transition-colors leading-snug cursor-pointer block"
-                            >
-                              {gym.name}
-                            </Link>
+                            <div className="flex items-start justify-between gap-2">
+                              <Link
+                                href={gymLink}
+                                className="text-lg font-black text-slate-900 group-hover:text-[#00b4d8] transition-colors leading-snug cursor-pointer block"
+                              >
+                                {gym.name}
+                              </Link>
+                              {gym.gymType && (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e0f7fc] text-[#00899e] border border-[#00b4d8]/30 text-[10px] font-extrabold whitespace-nowrap shrink-0 mt-0.5">
+                                  <Tag className="w-2.5 h-2.5" />
+                                  <span>{gym.gymType}</span>
+                                </span>
+                              )}
+                            </div>
 
                             <div className="flex items-center gap-1.5 mt-1 text-xs text-slate-500 font-medium">
                               <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />

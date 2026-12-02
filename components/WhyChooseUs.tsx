@@ -1,13 +1,8 @@
 import React from "react";
-import { ShieldCheck, Wallet, MessageSquare, MapPin } from "lucide-react";
+import { Wallet, MessageSquare, MapPin } from "lucide-react";
 
 export default function WhyChooseUs() {
   const features = [
-    {
-      title: "Verified Gyms",
-      description: "All gyms are verified for quality and authenticity.",
-      icon: ShieldCheck,
-    },
     {
       title: "Affordable Day Passes",
       description: "Pay per visit. No monthly commitment.",
@@ -40,8 +35,8 @@ export default function WhyChooseUs() {
           </h2>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 3 Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {features.map((feature, idx) => {
             const IconComp = feature.icon;
 

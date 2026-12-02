@@ -17,6 +17,7 @@ export default async function Home() {
         id: item._id?.toString() || item.id || String(idx + 1),
         slug: item.slug || item._id?.toString() || item.id || String(idx + 1),
         name: item.gymName || item.name || "Gym",
+        gymType: item.gymType || item.facilityType || "Unisex",
         location: [item.address, item.city].filter(Boolean).join(", ") || item.city || item.address || "Near You",
         distance: item.distance ? `${item.distance} away` : `${(1.2 + idx * 0.5).toFixed(1)} km away`,
         price: item.dayPassPrice ?? item.price ?? 150,
