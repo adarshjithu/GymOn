@@ -439,12 +439,6 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
                   </div>
                   <span>No Membership Required</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm font-bold text-slate-800">
-                  <div className="w-5 h-5 rounded-full bg-[#00b4d8] text-white flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  </div>
-                  <span>No Online Payment</span>
-                </div>
               </div>
 
               {/* Request for Entry CTA */}
@@ -742,11 +736,6 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
                 No Membership
-              </span>
-              <span className="text-slate-700">•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                No Online Payment
               </span>
             </div>
           </div>
@@ -1049,7 +1038,7 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
                     <li>1. WhatsApp will open with your request details</li>
                     <li>2. Review the message if you wish</li>
                     <li>3. Tap send to contact the gym</li>
-                    <li>4. Pay at the gym. No online payment.</li>
+                    <li>4. Pay at the gym.</li>
                   </ol>
                 </div>
 

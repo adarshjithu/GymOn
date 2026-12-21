@@ -64,17 +64,19 @@ export default function Hero({ onSearch }: { onSearch?: (query: string) => void 
 
 
   return (
-    <section className="relative bg-[#090d16] pt-12 pb-24 overflow-hidden min-h-[520px] flex items-center">
-      {/* Background Gym Banner Image from public/banner.png in full opacity */}
-      <div
-        className="absolute inset-0 opacity-100 bg-cover bg-center pointer-events-none"
-        style={{
-          backgroundImage: `url('/banner.png')`,
-        }}
-      />
+    <section className="relative bg-[#090d16] pt-12 pb-24 overflow-hidden min-h-[520px] md:min-h-[600px] lg:min-h-[700px] xl:min-h-[760px] flex items-center">
+      {/* Responsive Background Gym Banner Images */}
+      <picture className="absolute inset-0 pointer-events-none">
+        <source media="(min-width: 768px)" srcSet="/banner_desktop.png" />
+        <img
+          src="/banner_mobile.png"
+          alt="GYM ON Banner"
+          className="w-full h-full object-cover object-[center_20%] md:object-top opacity-100"
+        />
+      </picture>
 
       {/* Subtle Gradient Overlay for Text Contrast on the Left */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/90 via-[#090d16]/50 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/75 via-[#090d16]/25 to-transparent pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#00b4d8]/10 blur-[130px] rounded-full pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">

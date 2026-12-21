@@ -371,7 +371,7 @@ export default function ProviderAuthCard({
                     disabled={isLoading}
                     className="w-full bg-[#00b4d8] hover:bg-[#0096b4] disabled:opacity-70 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-[#00b4d8]/25 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
                   >
-                    <span>{isLoading ? "Preparing..." : "Continue to Verification"}</span>
+                    <span>{isLoading ? "Preparing..." : "Submit"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
