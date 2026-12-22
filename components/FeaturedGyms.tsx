@@ -12,6 +12,7 @@ import {
   Tag,
 } from "lucide-react";
 import { getFeaturedGyms, getGyms } from "@/app/api/client/gymApi";
+import { useFavorites } from "@/lib/favorites";
 
 export interface GymItem {
   id: string;
@@ -72,14 +73,10 @@ interface FeaturedGymsProps {
 }
 
 export default function FeaturedGyms({ initialGyms = [] }: FeaturedGymsProps) {
-  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [gyms, setGyms] = useState<GymItem[]>(initialGyms);
   const [loading, setLoading] = useState<boolean>(false);
   const hasAttemptedFetch = useRef(false);
-
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   useEffect(() => {
     if (initialGyms && initialGyms.length > 0) {
@@ -243,7 +240,7 @@ export default function FeaturedGyms({ initialGyms = [] }: FeaturedGymsProps) {
           <div className="relative">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {gyms.slice(0, 4).map((gym) => {
-                const isFav = !!favorites[gym.id];
+                const isFav = isFavorite(gym.id, gym.slug);
                 const gymLink = `/gyms/${encodeURIComponent(gym.slug || gym.id)}`;
 
                 return (
@@ -269,10 +266,10 @@ export default function FeaturedGyms({ initialGyms = [] }: FeaturedGymsProps) {
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
-                          toggleFavorite(gym.id);
+                          toggleFavorite(gym.id, gym.slug);
                         }}
                         className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/60 transition cursor-pointer z-10"
-                        aria-label="Add to Wishlist"
+                        aria-label={isFav ? "Remove from Favorites" : "Add to Favorites"}
                       >
                         <Heart
                           className={`w-4 h-4 transition-colors ${

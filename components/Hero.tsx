@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Target, MapPin } from "lucide-react";
+import { Search, Target, MapPin, CalendarDays, Wallet, UserX } from "lucide-react";
 
 export default function Hero({ onSearch }: { onSearch?: (query: string) => void }) {
   const [searchQuery, setSearchQuery] = useState("");
@@ -64,7 +64,7 @@ export default function Hero({ onSearch }: { onSearch?: (query: string) => void 
 
 
   return (
-    <section className="relative bg-[#090d16] pt-12 pb-24 overflow-hidden min-h-[520px] md:min-h-[600px] lg:min-h-[700px] xl:min-h-[760px] flex items-center">
+    <section className="relative bg-[#090d16] pt-14 sm:pt-20 pb-8 sm:pb-10 overflow-hidden min-h-[540px] md:min-h-[620px] lg:min-h-[700px] xl:min-h-[760px] flex flex-col justify-between">
       {/* Responsive Background Gym Banner Images */}
       <picture className="absolute inset-0 pointer-events-none">
         <source media="(min-width: 768px)" srcSet="/banner_desktop.png" />
@@ -79,7 +79,7 @@ export default function Hero({ onSearch }: { onSearch?: (query: string) => void 
       <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/75 via-[#090d16]/25 to-transparent pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#00b4d8]/10 blur-[130px] rounded-full pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
           {/* Left Content */}
@@ -136,29 +136,76 @@ export default function Hero({ onSearch }: { onSearch?: (query: string) => void 
             </div>
           </div>
 
-          {/* Right Floating Badge Card */}
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="bg-[#101726]/75 backdrop-blur-md border border-slate-800/80 p-6 rounded-2xl shadow-2xl w-full max-w-[260px] space-y-4">
-              <div className="space-y-0.5">
-                <h3 className="text-xl font-black text-slate-100 tracking-wider uppercase leading-tight">
-                  STRONGER
-                </h3>
-                <h3 className="text-xl font-black text-[#00b4d8] tracking-wider uppercase leading-tight">
-                  THAN YESTERDAY
-                </h3>
-              </div>
+        </div>
+      </div>
 
-              <div className="pt-3 border-t border-slate-800/80 space-y-0.5">
-                <div className="text-[11px] text-slate-400 font-medium">
-                  Verified Partner Network
-                </div>
-                <div className="text-xs font-bold text-slate-200">
-                  Day Passes From <span className="text-[#00b4d8] font-extrabold text-sm">₹100</span>
-                </div>
-              </div>
+      {/* Bottom Glassmorphism Feature Bar */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full mt-10 md:mt-14">
+        <div className="bg-[#09121e]/60 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl px-4 py-4 sm:px-6 sm:py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-y-5 gap-x-3 md:gap-0 md:divide-x md:divide-white/25 items-center">
+            {/* Day Pass Access */}
+            <div className="flex flex-col items-center justify-center text-center px-3 gap-2">
+              <CalendarDays className="w-6 h-6 text-[#00d2ff]" strokeWidth={2} />
+              <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                Day Pass
+                <br />
+                Access
+              </span>
+            </div>
+
+            {/* No Monthly Membership */}
+            <div className="flex flex-col items-center justify-center text-center px-3 gap-2">
+              <svg
+                className="w-6 h-6 text-[#00d2ff]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="9.5" cy="7.5" r="3" />
+                <path d="M4 18.5c0-3 2.5-5 5.5-5 1.1 0 2.1.3 2.9.8" />
+                <path d="m15.5 14.5 4 4" />
+                <path d="m19.5 14.5-4 4" />
+              </svg>
+              <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                No Monthly
+                <br />
+                Membership
+              </span>
+            </div>
+
+            {/* Pay at the Gym */}
+            <div className="flex flex-col items-center justify-center text-center px-3 gap-2">
+              <Wallet className="w-6 h-6 text-[#00d2ff]" strokeWidth={2} />
+              <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                Pay at
+                <br />
+                the Gym
+              </span>
+            </div>
+
+            {/* Gyms Near You */}
+            <div className="flex flex-col items-center justify-center text-center px-3 gap-2">
+              <MapPin className="w-6 h-6 text-[#00d2ff]" strokeWidth={2} />
+              <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                Gyms
+                <br />
+                Near You
+              </span>
+            </div>
+
+            {/* No User Login */}
+            <div className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center px-3 gap-2">
+              <UserX className="w-6 h-6 text-[#00d2ff]" strokeWidth={2} />
+              <span className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                No User
+                <br />
+                Login
+              </span>
             </div>
           </div>
-
         </div>
       </div>
     </section>

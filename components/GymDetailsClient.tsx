@@ -25,6 +25,7 @@ import {
   Tag,
 } from "lucide-react";
 import { getNearbyGyms, getGyms, getGymBySlug } from "@/app/api/client/gymApi";
+import { useFavorites } from "@/lib/favorites";
 
 interface GymDetailsClientProps {
   gymId?: string;
@@ -47,8 +48,12 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalStep, setModalStep] = useState<1 | 2>(1);
-  const [isSaved, setIsSaved] = useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [similarGymsList, setSimilarGymsList] = useState<any[]>(initialSimilarGyms);
+
+  const gymRecordId = currentGym?._id?.toString() || currentGym?.id?.toString() || gymId;
+  const gymRecordSlug = currentGym?.slug || targetSlug;
+  const isSaved = isFavorite(gymRecordId, gymRecordSlug);
 
   const loadGymData = useCallback(async (slugToFetch: string) => {
     if (!slugToFetch) return;
@@ -259,9 +264,10 @@ export default function GymDetailsClient({ gymId, gymSlug, gym, similarGyms: ini
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setIsSaved(!isSaved)}
+              type="button"
+              onClick={() => toggleFavorite(gymRecordId, gymRecordSlug)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition cursor-pointer shadow-sm"
-              title="Save to favorites"
+              title={isSaved ? "Remove from favorites" : "Save to favorites"}
             >
               <Heart
                 className={`w-3.5 h-3.5 ${isSaved ? "fill-rose-500 text-rose-500" : "text-slate-400"

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 
 import { getGyms, getNearbyGyms } from "@/app/api/client/gymApi";
+import { useFavorites } from "@/lib/favorites";
 
 interface GymListing {
   id: string;
@@ -85,13 +86,10 @@ function GymsContent() {
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [onlyOpenNow, setOnlyOpenNow] = useState(false);
   const [onlyVerified, setOnlyVerified] = useState(false);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [sortBy, setSortBy] = useState("Nearest");
-  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
+  const { isFavorite, toggleFavorite, favoriteCount } = useFavorites();
   const [currentPage, setCurrentPage] = useState<number>(1);
-
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   // Debounce search input typing
   useEffect(() => {
@@ -222,6 +220,7 @@ function GymsContent() {
   const handleClearFilters = () => {
     setOnlyOpenNow(false);
     setOnlyVerified(false);
+    setOnlyFavorites(false);
     setSortBy("Nearest");
     setSearchLocation("");
   };
@@ -229,6 +228,7 @@ function GymsContent() {
   const filteredGyms = gyms.filter((gym) => {
     if (onlyOpenNow && !gym.isOpen) return false;
     if (onlyVerified && !gym.isVerified) return false;
+    if (onlyFavorites && !isFavorite(gym.id, gym.slug)) return false;
     return true;
   });
 
@@ -352,6 +352,22 @@ function GymsContent() {
               <CheckCircle2 className="w-3.5 h-3.5 text-[#00b4d8]" />
               <span>Verified Only</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlyFavorites(!onlyFavorites)}
+              className={`border px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow-sm cursor-pointer ${onlyFavorites
+                  ? "bg-rose-50 border-rose-400 text-rose-600"
+                  : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                }`}
+            >
+              <Heart
+                className={`w-3.5 h-3.5 ${
+                  onlyFavorites ? "fill-rose-500 text-rose-500" : "text-rose-500"
+                }`}
+              />
+              <span>Favorites{favoriteCount > 0 ? ` (${favoriteCount})` : ""}</span>
+            </button>
           </div>
 
           <button
@@ -423,7 +439,7 @@ function GymsContent() {
             </div>
           ) : (
             filteredGyms.map((gym) => {
-              const isFav = !!favorites[gym.id];
+              const isFav = isFavorite(gym.id, gym.slug);
               const gymLink = `/gyms/${encodeURIComponent(gym.slug || gym.id)}`;
 
               return (
@@ -477,9 +493,9 @@ function GymsContent() {
                           )}
                           <button
                             type="button"
-                            onClick={() => toggleFavorite(gym.id)}
+                            onClick={() => toggleFavorite(gym.id, gym.slug)}
                             className="text-slate-400 hover:text-red-500 transition p-1 cursor-pointer"
-                            aria-label="Wishlist"
+                            aria-label={isFav ? "Remove from Favorites" : "Add to Favorites"}
                           >
                             <Heart
                               className={`w-5 h-5 ${isFav ? "fill-red-500 text-red-500" : "text-slate-400"}`}
