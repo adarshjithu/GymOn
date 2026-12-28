@@ -1,21 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { User, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
+  const isHome = pathname === "/";
   const isActive = (path: string) => pathname === path;
   const isProviderActive = pathname?.startsWith("/provider");
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const useOverlayMobile = isHome && !isScrolled && !mobileMenuOpen;
+
   return (
-    <header className="bg-[#090d16] text-white sticky top-0 z-50 backdrop-blur-md">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header
+      className={`text-white z-50 transition-colors duration-300 ${
+        isHome
+          ? `fixed top-0 inset-x-0 md:sticky md:top-0 ${
+              useOverlayMobile
+                ? "bg-transparent md:bg-[#090d16] md:backdrop-blur-md"
+                : "bg-[#090d16]/95 backdrop-blur-md shadow-lg md:shadow-none md:bg-[#090d16]"
+            }`
+          : "bg-[#090d16] sticky top-0 backdrop-blur-md"
+      }`}
+    >
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between">
 
 
 
@@ -23,11 +46,19 @@ export default function Header() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center focus:outline-none">
           <Image
+            src="/logo-transparent.png"
+            alt="GymOn"
+            width={240}
+            height={80}
+            className="h-10 min-[390px]:h-11 w-auto object-contain md:hidden"
+            priority
+          />
+          <Image
             src="/logo.png"
             alt="GymOn"
             width={240}
             height={60}
-            className="h-12 sm:h-14 w-auto object-contain"
+            className="hidden md:block h-14 w-auto object-contain"
             priority
           />
         </Link>
@@ -98,13 +129,13 @@ export default function Header() {
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-400 hover:text-white rounded-lg focus:outline-none cursor-pointer"
+            className="p-1.5 text-white hover:text-[#14d9ff] rounded-lg focus:outline-none cursor-pointer transition-colors"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
+              <X className="w-7 h-7" strokeWidth={2.2} />
             ) : (
-              <Menu className="w-6 h-6" />
+              <Menu className="w-7 h-7" strokeWidth={2.2} />
             )}
           </button>
         </div>
